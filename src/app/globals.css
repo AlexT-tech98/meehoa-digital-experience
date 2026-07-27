@@ -1,0 +1,67 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: #faf7f1;
+  color: #1b1812;
+  font-feature-settings: "ss01", "cv01";
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background-color: #5f6a4c;
+  color: #faf7f1;
+}
+
+/* Visible keyboard focus everywhere — accessibility floor */
+:focus-visible {
+  outline: 2px solid #5f6a4c;
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+.eyebrow {
+  font-family: var(--font-plex-mono);
+  font-size: 11px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #8c7e6a;
+}
+
+.hairline {
+  border-color: #e4ddcf;
+}
+
+/* Placeholder image texture — used until real product photography
+   is uploaded via the Media Library. Warm, quiet, non-generic gradient. */
+.bloom-placeholder {
+  background: linear-gradient(155deg, #efe7d8 0%, #e2d9c6 38%, #cdd0b8 72%, #b9c2a4 100%);
+  position: relative;
+  overflow: hidden;
+}
+
+.bloom-placeholder::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(circle at 30% 25%, rgba(255, 253, 249, 0.35), transparent 55%),
+    radial-gradient(circle at 75% 70%, rgba(27, 24, 18, 0.06), transparent 60%);
+}
+
+/* Prevent the browser from showing a blank block while local demo artwork loads. */
+img { color: transparent; }
